@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login & Register</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed,#0ea5e9);
+    padding:30px;
+}
+
+.container{
+    width:1100px;
+    max-width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+/* Left */
+
+.left-panel{
+    color:#fff;
+    padding:60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left-panel h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.left-panel p{
+    line-height:1.8;
+    opacity:.9;
+}
+
+.left-panel img{
+    width:100%;
+    margin-top:40px;
+}
+
+/* Right */
+
+.right-panel{
+    background:#fff;
+    padding:50px;
+}
+
+.tabs{
+    display:flex;
+    background:#f3f4f6;
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:40px;
+}
+
+.tab{
+    width:50%;
+    padding:15px;
+    border:none;
+    background:transparent;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.35s;
+}
+
+.tab.active{
+    background:#4f46e5;
+    color:#fff;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#222;
+}
+
+.input-box{
+    position:relative;
+    margin-bottom:8px;
+}
+
+.input-box input{
+    width:100%;
+    height:55px;
+    padding:0 48px;
+    border:2px solid #ddd;
+    border-radius:12px;
+    outline:none;
+    transition:.3s;
+    font-size:15px;
+}
+
+.input-box input:focus{
+    border-color:#4f46e5;
+}
+
+.input-box i:first-child{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#777;
+}
+
+.eye{
+    position:absolute;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    color:#777;
+}
+
+small{
+    display:block;
+    color:#ef4444;
+    margin-bottom:15px;
+    font-size:13px;
+}
+
+button[type="submit"]{
+    width:100%;
+    height:55px;
+    border:none;
+    border-radius:12px;
+    background:#4f46e5;
+    color:#fff;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.35s;
+}
+
+button[type="submit"]:hover{
+    background:#4338ca;
+    transform:translateY(-2px);
+}
+
+.strength{
+    width:100%;
+    height:8px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.bar{
+    width:0;
+    height:100%;
+    background:red;
+    transition:.4s;
+}
+
+.success{
+    border-color:#22c55e !important;
+}
+
+.error{
+    border-color:#ef4444 !important;
+}
+
+@media(max-width:900px){
+
+.container{
+    grid-template-columns:1fr;
+}
+
+.left-panel{
+    display:none;
+}
+
+.right-panel{
+    padding:30px;
+}
+
+}
+</style>
+<body>
+
+
+
+<div class="container">
+
+    <!-- Left Side -->
+
+    <div class="left-panel">
+
+        <h1>Welcome Back 👋</h1>
+
+        <p>
+            Login to continue your journey.
+            Build amazing projects and manage your account securely.
+        </p>
+
+       <img src="undraw_secure-login_m11a.svg" alt="Login">
+
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="right-panel">
+
+        <div class="tabs">
+
+            <button class="tab active" id="loginBtn">
+                Login
+            </button>
+
+            <button class="tab" id="registerBtn">
+                Register
+            </button>
+
+        </div>
+
+        <!-- LOGIN -->
+
+        <form id="loginForm">
+
+            <h2>Sign In</h2>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email">
+
+            </div>
+
+            <small id="loginEmailError"></small>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password">
+
+                <i class="fa-solid fa-eye eye loginEye"></i>
+
+            </div>
+
+            <small id="loginPasswordError"></small>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <!-- REGISTER -->
+
+        <form id="registerForm" style="display:none;">
+
+            <h2>Create Account</h2>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input
+                type="text"
+                id="name"
+                placeholder="Full Name">
+
+            </div>
+
+            <small id="nameError"></small>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input
+                type="email"
+                id="email"
+                placeholder="Email">
+
+            </div>
+
+            <small id="emailError"></small>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-phone"></i>
+
+                <input
+                type="text"
+                id="phone"
+                placeholder="Phone Number">
+
+            </div>
+
+            <small id="phoneError"></small>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                type="password"
+                id="password"
+                placeholder="Password">
+
+                <i class="fa-solid fa-eye eye registerEye"></i>
+
+            </div>
+
+            <div class="strength">
+
+                <div class="bar"></div>
+
+            </div>
+
+            <small id="passwordError"></small>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm Password">
+
+            </div>
+
+            <small id="confirmPasswordError"></small>
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script >
+    $(document).ready(function () {
+
+    // ==========================
+    // REGEX
+    // ==========================
+
+    const nameRegex = /^[A-Za-z ]{3,30}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^(\+92|0)?3[0-9]{9}$/;
+    const passwordRegex =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+
+
+    // ==========================
+    // TOGGLE LOGIN / REGISTER
+    // ==========================
+
+    $("#loginBtn").click(function () {
+
+        $(".tab").removeClass("active");
+        $(this).addClass("active");
+
+        $("#registerForm").fadeOut(200, function () {
+            $("#loginForm").fadeIn(250);
+        });
+
+    });
+
+    $("#registerBtn").click(function () {
+
+        $(".tab").removeClass("active");
+        $(this).addClass("active");
+
+        $("#loginForm").fadeOut(200, function () {
+            $("#registerForm").fadeIn(250);
+        });
+
+    });
+
+
+    // ==========================
+    // SHOW / HIDE PASSWORD
+    // ==========================
+
+    $(".eye").click(function () {
+
+        let input = $(this).siblings("input");
+
+        if (input.attr("type") == "password") {
+
+            input.attr("type", "text");
+
+            $(this)
+                .removeClass("fa-eye")
+                .addClass("fa-eye-slash");
+
+        } else {
+
+            input.attr("type", "password");
+
+            $(this)
+                .removeClass("fa-eye-slash")
+                .addClass("fa-eye");
+
+        }
+
+    });
+
+
+    // ==========================
+    // PASSWORD STRENGTH
+    // ==========================
+
+    $("#password").keyup(function () {
+
+        let pass = $(this).val();
+
+        let strength = 0;
+
+        if (pass.length >= 8) strength++;
+        if (/[A-Z]/.test(pass)) strength++;
+        if (/[a-z]/.test(pass)) strength++;
+        if (/\d/.test(pass)) strength++;
+        if (/[@$!%*#?&]/.test(pass)) strength++;
+
+        if (strength <= 2) {
+
+            $(".bar")
+                .css({
+                    width: "35%",
+                    background: "#ef4444"
+                });
+
+        }
+
+        else if (strength == 3 || strength == 4) {
+
+            $(".bar")
+                .css({
+                    width: "70%",
+                    background: "#f59e0b"
+                });
+
+        }
+
+        else {
+
+            $(".bar")
+                .css({
+                    width: "100%",
+                    background: "#22c55e"
+                });
+
+        }
+
+    });
+
+
+    // ==========================
+    // REGISTER
+    // ==========================
+
+    $("#registerForm").submit(function (e) {
+
+        e.preventDefault();
+
+        let valid = true;
+
+        $("small").text("");
+
+        $("input").removeClass("success error");
+
+        // Name
+
+        if (!nameRegex.test($("#name").val())) {
+
+            $("#nameError").text("Enter valid full name");
+            $("#name").addClass("error");
+            valid = false;
+
+        } else {
+
+            $("#name").addClass("success");
+
+        }
+
+
+        // Email
+
+        if (!emailRegex.test($("#email").val())) {
+
+            $("#emailError").text("Invalid email");
+            $("#email").addClass("error");
+            valid = false;
+
+        } else {
+
+            $("#email").addClass("success");
+
+        }
+
+
+        // Phone
+
+        if (!phoneRegex.test($("#phone").val())) {
+
+            $("#phoneError").text("Invalid phone number");
+            $("#phone").addClass("error");
+            valid = false;
+
+        } else {
+
+            $("#phone").addClass("success");
+
+        }
+
+
+        // Password
+
+        if (!passwordRegex.test($("#password").val())) {
+
+            $("#passwordError").html(`
+Password must contain
+<br>✔ 8 Characters
+<br>✔ Uppercase
+<br>✔ Lowercase
+<br>✔ Number
+<br>✔ Special Character
+`);
+
+            $("#password").addClass("error");
+
+            valid = false;
+
+        } else {
+
+            $("#password").addClass("success");
+
+        }
+
+
+        // Confirm Password
+
+        if ($("#confirmPassword").val() != $("#password").val()) {
+
+            $("#confirmPasswordError").text("Passwords do not match");
+
+            $("#confirmPassword").addClass("error");
+
+            valid = false;
+
+        } else {
+
+            $("#confirmPassword").addClass("success");
+
+        }
+
+
+        if (valid) {
+
+            alert("Registration Successful 🎉");
+
+            $("#registerForm")[0].reset();
+
+            $(".bar").css({
+                width: "0"
+            });
+
+            $("input").removeClass("success");
+
+        }
+
+    });
+
+
+    // ==========================
+    // LOGIN
+    // ==========================
+
+    $("#loginForm").submit(function (e) {
+
+        e.preventDefault();
+
+        $("#loginEmailError").text("");
+        $("#loginPasswordError").text("");
+
+        let valid = true;
+
+        if (!emailRegex.test($("#loginEmail").val())) {
+
+            $("#loginEmailError").text("Invalid Email");
+
+            valid = false;
+
+        }
+
+        if ($("#loginPassword").val() == "") {
+
+            $("#loginPasswordError").text("Enter Password");
+
+            valid = false;
+
+        }
+
+        if (valid) {
+
+            alert("Login Successful ✅");
+
+            $("#loginForm")[0].reset();
+
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
